@@ -11,7 +11,7 @@ type Node interface {
 	String() string
 }
 
-type Statemnet interface {
+type Statement interface {
 	Node
 	statementNode()
 }
@@ -22,7 +22,7 @@ type Expression interface {
 }
 
 type Program struct {
-	Statemnets []Statemnet
+	Statemnets []Statement
 }
 
 func (p *Program) TokenLiteral() string {
@@ -42,19 +42,19 @@ func (p *Program) String() string {
 	return out.String()
 }
 
-type LetStatment struct {
+type LetStatement struct {
 	Token token.Token
 	Name  *Identifier
 	Value Expression
 }
 
-func (ls *LetStatment) statementNode() {}
+func (ls *LetStatement) statementNode() {}
 
-func (ls *LetStatment) TokenLiteral() string {
+func (ls *LetStatement) TokenLiteral() string {
 	return ls.Token.Literal
 }
 
-func (ls *LetStatment) String() string {
+func (ls *LetStatement) String() string {
 	var out bytes.Buffer
 
 	out.WriteString(ls.TokenLiteral() + " ")
